@@ -12,10 +12,12 @@
 | 5 · Backup and beta | Album consent, network restrictions, duplicate handling and interruption recovery | Device evidence for restricted background execution and permission revocation |
 | 6 · Release | Accessibility, maintenance guides, privacy disclosures, reproducible builds and support process | All required tests pass, distribution requirements resolved and release notes reviewed |
 
+The [local demo](README.md#run-the-upload-recovery-demo) covers the transfer portion of stage 0. Licensing and provider eligibility remain open.
+
 ## First issues for contributors
 
 - **Product** — Run the ticket and passport walkthrough with five volunteers using synthetic documents. Record where storage modes or deletion labels cause confusion.
-- **Engineering** — Define a provider interface and deterministic fake covering confirmation, timeout and external deletion. Keep it out of production builds.
+- **Engineering** — Exercise the [journal contract](ARCHITECTURE.md#local-transfer-prototype) with a persistent test store. Kill the worker after claiming and again after remote acceptance. Verify that neither restart causes a second send.
 - **Data** — Create fixtures for a folder cycle, a deleted parent, two competing snapshots and a corrupt record.
 - **Design** — Prototype the upload sheet, vault recovery confirmation and missing-file screen in both themes with large text.
 - **Quality** — Turn T03, T04 and T11 into repeatable device procedures with redacted evidence.

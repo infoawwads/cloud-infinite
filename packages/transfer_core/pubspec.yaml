@@ -1,0 +1,11 @@
+name: cloud_infinite_transfer
+description: Provider-independent upload reconciliation prototype for Cloud Infinite.
+version: 0.1.0-dev
+publish_to: none
+
+environment:
+  sdk: ^3.11.0
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.30.0

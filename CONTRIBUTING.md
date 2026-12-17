@@ -12,6 +12,21 @@ The project is in design review. The most useful contributions now are questions
 4. Preview Markdown on GitHub. Check links, diagram labels, mobile readability and consistency between Normal and Private Vault.
 5. In the pull request, explain the change, evidence, unresolved questions and tests you did not run.
 
+## Check the Dart prototype
+
+Use Dart 3.11.5 from the repository root. The [CI workflow](.github/workflows/transfer-core.yml) runs the same checks for pushes to main and pull requests.
+
+```sh
+cd packages/transfer_core
+dart pub get --enforce-lockfile
+dart format --output=none --set-exit-if-changed .
+dart analyze --fatal-infos
+dart test
+dart run example/main.dart
+```
+
+For a recovery bug, include the starting job phase, simulated provider reply, final phase and number of sends. Keep fake implementations in the example or tests so that the library stays independent of fixtures.
+
 ## Keep examples safe
 
 Use fictional accounts and synthetic documents. Never include Telegram credentials, authorization codes, session databases, real message exports, vault keys or screenshots with private information. Follow [security reporting](SECURITY.md) for sensitive findings.

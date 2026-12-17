@@ -1,11 +1,35 @@
 # Cloud Infinite
 
 **Your files. Your space.**
-Planned open-source mobile app · Android and iOS · Draft 0.1 · 17 December 2026
+Local Dart prototype · Planned Flutter app for Android and iOS
 
 Cloud Infinite would give people a searchable file manager for their own Telegram Saved Messages. A user could put a trip photo in a folder, keep a ticket offline and lock a passport scan in a private vault. The phone manages the library. Telegram holds the uploaded attachments. The design requires no Cloud Infinite account or developer-operated file server.
 
-## One trip, two storage choices
+## Run the upload recovery demo
+
+What if the server accepts a ticket but the phone loses the connection before it gets a reply? The [transfer prototype](packages/transfer_core/lib/cloud_infinite_transfer.dart) records the send attempt, then checks for an existing attachment when the worker restarts. An ambiguous result stays unresolved so the worker won't upload a second copy.
+
+From the repository root, use [Dart](https://dart.dev/get-dart) 3.11.5, the version used in [CI](.github/workflows/transfer-core.yml).
+
+```sh
+cd packages/transfer_core
+dart pub get --enforce-lockfile
+dart run example/main.dart
+dart test
+```
+
+The demo uses synthetic IDs, an in-memory journal and a [simulated provider](packages/transfer_core/example/fixtures.dart). It needs no Telegram account or personal files. After installing dependencies you can run it offline.
+
+```text
+Lost acknowledgement: unresolved
+After lookup: confirmed (1 send)
+Offline: confirmed
+Verified deletion: missing
+```
+
+The [test plan](TEST-PLAN.md#local-prototype) lists what this simulation covers. There is no installable mobile app, persistent database or live Telegram integration yet.
+
+## Planned experience
 
 A traveller saves a train ticket in Normal mode so he can open it in Telegram too. The traveller pins it for the journey. The traveller saves a passport scan in Private Vault, which encrypts the scan before upload. Telegram shows an opaque attachment. On a new phone the traveller needs access to their Telegram account, the vault's recovery data and a valid unlock secret. A Telegram login alone cannot decrypt the scan.
 
@@ -31,7 +55,7 @@ flowchart TD
 
 ## Get involved
 
-This repository currently contains specifications only. No runnable Flutter app or installation package is available yet. Start with the [contribution guide](CONTRIBUTING.md) to suggest changes or the [roadmap](ROADMAP.md) to pick a first issue.
+Start with the [contribution guide](CONTRIBUTING.md) to suggest changes or the [roadmap](ROADMAP.md) to pick a first issue.
 
 **License pending.** The intention is to release Cloud Infinite as open source. No license has been selected or granted in this repository yet.
 
@@ -51,6 +75,4 @@ This repository currently contains specifications only. No runnable Flutter app 
 
 ## Project status
 
-This package describes a proposed product. It contains no app build, successful test results or platform approval. The original brief placed encryption in a future phase. This revision includes an optional vault in the proposed first public release and keeps the first engineering prototype smaller. The feature split, targets and conflict rules are proposals.
-
-Keep these files together for relative links. GitHub renders the Mermaid diagrams. Start with the platform review before committing to Telegram as the storage provider.
+The mobile features, vault, performance targets and conflict rules are proposals. The [platform review](PRIVACY.md#provider-review-before-release) remains open. Telegram distribution is on hold pending an eligibility decision.

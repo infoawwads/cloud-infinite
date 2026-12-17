@@ -60,6 +60,20 @@ sequenceDiagram
 
 Initial proposal for parallelism is two active transfers, adjustable after profiling. Pause dispatch when the network preference fails. Respect provider wait intervals. Use backoff for transient errors and explicit intervention for invalid sessions, missing source files or insufficient space. If cancellation races with confirmation, report the actual result and offer separate deletion.
 
+## Local transfer prototype
+
+The [Dart coordinator](packages/transfer_core/lib/cloud_infinite_transfer.dart) models a single prepared upload. The caller binds the provider to one verified account and self-chat and assigns stable operation and file IDs. The journal must commit each phase change atomically, conditional on the previous phase.
+
+| Starting phase | Event | Result |
+|---|---|---|
+| Queued | Cancellation wins the claim | Cancelled. No send. |
+| Queued | Worker wins the claim | Commit unresolved before calling the provider once. |
+| Unresolved | Send reply or complete lookup yields one verified matching receipt | Store confirmed and the final message ID together. |
+| Unresolved | Timeout, incomplete lookup, ambiguous or mismatched receipt | Keep unresolved. A later attempt performs a lookup only. |
+| Confirmed | Provider verifies absence | Mark missing and keep the original reference. |
+
+A crash after claiming but before sending can leave a job unresolved indefinitely. Safe retries after a proven rejection and operator resolution still need design. The [example](packages/transfer_core/example/main.dart) recreates a worker over memory. A durable implementation must enforce unique operation IDs per account, survive process termination and bind each receipt to a verified message.
+
 ## Adapter contracts
 
 These are proposed internal operations, independent of native method names.

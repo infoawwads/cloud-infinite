@@ -1,8 +1,20 @@
 # Verification plan · Cloud Infinite
 
-[Documentation home](README.md) · Planned tests · No results recorded
+[Documentation home](README.md) · Device acceptance tests pending
 
 Use synthetic media and dedicated test accounts. Never run destructive scenarios against a personal library. Record commit, device, OS, provider build, initial state, observed result and redacted evidence for each case. Repeat critical paths on Android and iOS.
+
+## Local prototype
+
+Run the [Dart checks](CONTRIBUTING.md#check-the-dart-prototype) to exercise the [transfer tests](packages/transfer_core/test/transfer_test.dart). They cover parts of three cases.
+
+| Case | Simulated evidence | Still needs device evidence |
+|---|---|---|
+| T04 | Competing workers, lost acknowledgement, failed confirmation write, ambiguous replies and cancellation | Real process termination, durable transactions and provider reconciliation |
+| T13 | Rejection of a different account or self-chat and mismatched receipts | Session expiry, logout cleanup and isolation of logs and caches |
+| T14 | Timeout preserves confirmation and verified absence changes it to missing | External Telegram deletion and conflicts between devices |
+
+These tests share memory across worker instances. A passing run leaves the full acceptance cases below open.
 
 ## Acceptance matrix
 
